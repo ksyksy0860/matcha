@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; }
+body { margin: 0; background: #10131b; color: #eef1f7; }
+.wrap { width: min(760px, calc(100% - 28px)); margin: 42px auto; }
+header, .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+header { margin-bottom: 24px; }
+.eyebrow { color: #a78bfa; font-size: 12px; font-weight: 800; letter-spacing: .18em; margin: 0 0 7px; }
+h1 { font-size: clamp(28px, 6vw, 40px); margin: 0; }
+h2 { font-size: 20px; margin: 0; }
+h3 { font-size: 16px; margin: 18px 0 10px; }
+.muted, .hint, footer { color: #9ba4b5; }
+.muted { font-size: 13px; }
+.panel { background: #191e2a; border: 1px solid #2a3242; border-radius: 18px; padding: 22px; margin: 16px 0; }
+.hint { font-size: 13px; line-height: 1.6; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 22px; }
+.slot { min-height: 76px; border: 1px solid #3a455a; border-radius: 13px; background: #222a39; color: #eef1f7; cursor: pointer; padding: 10px; }
+.slot strong { display: block; font-size: 22px; }
+.slot small { color: #aab4c5; display: block; margin-top: 4px; }
+.slot.selected { border: 2px solid #a78bfa; background: #30264c; }
+.slot.taken { background: #151a23; color: #737d8e; cursor: not-allowed; border-color: #252c39; }
+.slot.taken small { color: #737d8e; }
+label { display: block; font-size: 13px; margin: 12px 0 7px; color: #cbd2df; }
+input, select { width: 100%; border: 1px solid #3a455a; border-radius: 10px; background: #111722; color: #fff; padding: 12px 13px; font: inherit; min-width: 0; }
+button { border: 0; border-radius: 10px; padding: 11px 15px; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.primary { background: #a78bfa; color: #171226; width: 100%; margin-top: 12px; }
+.ghost { background: #2a3242; color: #e8eaf0; }
+.booking { max-width: 420px; }
+.status { min-height: 20px; font-size: 13px; color: #c4b5fd; }
+.reservation-list, .admin-list { display: grid; gap: 8px; margin-top: 14px; }
+.reservation-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 13px; background: #222a39; border-radius: 10px; }
+.reservation-row strong { color: #c4b5fd; min-width: 48px; }
+.empty { color: #8f99aa; font-size: 14px; padding: 12px 0; }
+.hidden { display: none !important; }
+#adminLogin { max-width: 420px; }
+.admin-row { display: grid; grid-template-columns: 54px minmax(100px, 1fr) 90px auto auto; gap: 7px; align-items: center; padding: 8px; background: #222a39; border-radius: 10px; }
+.admin-row .number { color: #c4b5fd; font-weight: 800; text-align: center; }
+.admin-row input, .admin-row select { padding: 9px; }
+.admin-row button { padding: 9px 11px; }
+.danger { background: #713b49; color: #fff; }
+.admin-add { display: grid; grid-template-columns: 1fr 110px 90px; gap: 8px; }
+.admin-add button { margin: 0; }
+footer { text-align: center; font-size: 12px; padding: 22px 0; }
+@media (max-width: 520px) {
+  .wrap { margin: 22px auto; }
+  .panel { padding: 16px; }
+  .slots { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .admin-row { grid-template-columns: 36px minmax(80px, 1fr) 70px; }
+  .admin-row button { grid-row: 2; }
+  .admin-row .number { grid-row: 1 / span 2; }
+  .admin-add { grid-template-columns: 1fr 82px; }
+  .admin-add button { grid-column: 1 / -1; }
+}

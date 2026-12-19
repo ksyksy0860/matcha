@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>말차길드 길랭 순번</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">GUILD RANK</p>
+        <h1>길랭 순번 잡기</h1>
+        <p id="dateLabel" class="muted">날짜 확인 중...</p>
+      </div>
+      <button id="adminOpen" class="ghost">관리자</button>
+    </header>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>예약 순번</h2>
+        <span id="countLabel" class="muted">0 / 12</span>
+      </div>
+      <p class="hint">원하는 번호를 선택한 뒤 닉네임을 입력하고 예약하세요. 이미 예약된 번호는 선택할 수 없습니다.</p>
+      <div id="slots" class="slots"></div>
+      <div class="booking">
+        <label for="nickname">게임 닉네임</label>
+        <input id="nickname" maxlength="24" placeholder="닉네임 입력" autocomplete="off">
+        <button id="bookButton" class="primary" disabled>선택한 순번 예약하기</button>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>예약 현황</h2>
+      <div id="reservationList" class="reservation-list"></div>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+      <div class="section-head">
+        <h2>관리자</h2>
+        <button id="logoutButton" class="ghost hidden">로그아웃</button>
+      </div>
+      <div id="adminLogin">
+        <label for="adminEmail">관리자 이메일</label>
+        <input id="adminEmail" type="email" autocomplete="username" placeholder="관리자 이메일">
+        <label for="adminPassword">비밀번호</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="비밀번호">
+        <button id="loginButton" class="primary">로그인</button>
+      </div>
+      <div id="adminContent" class="hidden">
+        <h3>예약 추가</h3>
+        <div class="admin-add">
+          <input id="newNickname" maxlength="24" placeholder="닉네임">
+          <select id="newSlot" aria-label="순번"></select>
+          <button id="addButton" class="primary">추가</button>
+        </div>
+        <p class="hint">아래 예약의 닉네임과 순번을 수정하거나 삭제할 수 있습니다. 변경 내용은 즉시 반영됩니다.</p>
+        <div id="adminReservations" class="admin-list"></div>
+      </div>
+      <p id="adminStatus" class="status" role="status"></p>
+    </section>
+
+    <footer>예약은 매일 오후 10시(한국 시간)에 다음 날 일정으로 열립니다.</footer>
+  </main>
+</body>
+</html>
